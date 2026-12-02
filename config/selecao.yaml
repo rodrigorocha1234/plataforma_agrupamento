@@ -1,0 +1,22 @@
+# Critérios configuráveis da Etapa 07 — Seleção do modelo (P04 V1.5)
+selecao:
+  pesos:
+    qualidade: 0.35
+    interpretabilidade: 0.25
+    estabilidade: 0.20
+    custo: 0.10
+    utilidade: 0.10
+  restricoes:
+    min_clusters_validos: 3
+    max_proporcao_ruido: 0.15
+    min_silhouette: 0.25
+    min_ari_estabilidade: 0.70
+  desempate:
+    - estabilidade
+    - qualidade
+    - interpretabilidade
+    - custo
+  registro_mlflow:
+    nome_modelo: p04_youtube_engagement_clustering
+    alias_campeao: champion
+

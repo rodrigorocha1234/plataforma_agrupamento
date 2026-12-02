@@ -108,3 +108,4 @@ def gerar_projecao_visualizacao_2d(
         "variancia_explicada_total": round(float(np.sum(variancias)), 6),
     }
     return df_proj, resumo_var
+

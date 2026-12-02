@@ -368,3 +368,4 @@ class ServicoAvaliacao:
             cliente.set_terminated(run_id, status="FAILED")
             raise
         return run_id
+

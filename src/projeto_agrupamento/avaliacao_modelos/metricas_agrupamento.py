@@ -186,3 +186,4 @@ def avaliar_estabilidade_ari(
         n_reamostragens=n_reamostragens,
         fracao_amostra=fracao_amostra,
     )
+

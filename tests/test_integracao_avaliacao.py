@@ -58,3 +58,4 @@ def test_integracao_avaliacao_gold_e_mlflow() -> None:
         )
     )
     assert list(df_proj["finalidade"].unique()) == ["visualizacao"]
+

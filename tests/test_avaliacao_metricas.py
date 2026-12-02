@@ -109,3 +109,4 @@ def test_curva_cotovelo_perfis_e_projecao_visualizacao() -> None:
     )
     assert list(df_proj["finalidade"].unique()) == ["visualizacao"]
     assert np.isclose(var_pca["variancia_explicada_total"], 1.0, atol=1e-4)
+

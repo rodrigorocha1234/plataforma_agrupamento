@@ -1,6 +1,6 @@
 projeto: P04
 ciclo: 1
-etapa_atual: 6
+etapa_atual: 8
 etapas:
   '01':
     estado: APROVADA
@@ -65,15 +65,30 @@ etapas:
       - tests/test_modelagem_algoritmos.py
       - tests/test_integracao_modelagem.py
   '06':
-    estado: EM_EXECUCAO
-    aprovacao: null
-    evidencias: []
+    estado: APROVADA
+    aprovacao: aprovada pelo usuario em 2026-12-01
+    evidencias:
+      - docs/RELATORIO_AVALIACAO_MODELOS.md
+      - docs/etapas/ETAPA_06_AVALIACAO_MODELOS.md
+      - src/projeto_agrupamento/avaliacao_modelos/metricas_agrupamento.py
+      - src/projeto_agrupamento/avaliacao_modelos/analisador_perfis.py
+      - src/projeto_agrupamento/avaliacao_modelos/servico_avaliacao.py
+      - tests/test_avaliacao_metricas.py
+      - tests/test_integracao_avaliacao.py
   '07':
-    estado: PENDENTE
-    aprovacao: null
-    evidencias: []
+    estado: APROVADA
+    aprovacao: aprovada pelo usuario em 2026-12-01
+    evidencias:
+      - docs/MODEL_CARD.md
+      - docs/ADR_002_SELECAO_MODELO.md
+      - docs/etapas/ETAPA_07_SELECAO_MODELO.md
+      - config/selecao.yaml
+      - src/projeto_agrupamento/selecao_modelo/criterios_selecao.py
+      - src/projeto_agrupamento/selecao_modelo/servico_selecao.py
+      - tests/test_selecao_modelo.py
+      - tests/test_integracao_selecao.py
   08:
-    estado: PENDENTE
+    estado: EM_EXECUCAO
     aprovacao: null
     evidencias: []
   09:

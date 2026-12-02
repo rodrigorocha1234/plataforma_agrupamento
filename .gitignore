@@ -1,0 +1,55 @@
+# Ambientes virtuais Python
+.venv/
+venv/
+env/
+
+# Bytecode, build e empacotamento Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Caches de testes, tipagem e lint
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Segredos e variáveis de ambiente locais (preservar .env.example)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Volumes locais de persistência da infraestrutura Docker
+pgdata/
+storage-data/
+grafana_data/
+prometheus_data/
+observabilidade_data/
+
+# Proteção extra contra versionamento acidental de datasets/modelos locais
+*.parquet
+*.csv
+*.pkl
+*.joblib
+mlruns/
+
+# Notebooks Jupyter
+.ipynb_checkpoints/
+
+# IDEs e sistema operacional
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+

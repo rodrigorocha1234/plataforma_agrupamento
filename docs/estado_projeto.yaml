@@ -1,0 +1,64 @@
+projeto: P04
+ciclo: 1
+etapa_atual: 3
+etapas:
+  '01':
+    estado: APROVADA
+    aprovacao: aprovada pelo usuario em 2026-12-01
+    evidencias:
+      - docs/DEFINICAO_PROBLEMA.md
+      - docs/ADR_001_ESCOPO_E_ESTRATEGIA_DADOS.md
+      - docs/etapas/ETAPA_01_DEFINICAO_PROBLEMA.md
+  '02':
+    estado: APROVADA
+    aprovacao: aprovada pelo usuario em 2026-12-01
+    evidencias:
+      - docs/DICIONARIO_DADOS.md
+      - docs/etapas/ETAPA_02_COLETA_DADOS.md
+      - config/coleta.yaml
+      - pyproject.toml
+      - .env.example
+      - src/projeto_agrupamento/gestao_configuracao/leitor_configuracao.py
+      - src/projeto_agrupamento/armazenamento_datalake/cliente_rustfs.py
+      - src/projeto_agrupamento/coleta_dados/servico_coleta.py
+      - tests/test_integracao_rustfs.py
+  '03':
+    estado: AGUARDANDO_APROVACAO
+    aprovacao: null
+    evidencias:
+      - docs/etapas/ETAPA_03_PREPARACAO_DADOS.md
+      - src/projeto_agrupamento/preparacao_dados/contratos_silver.py
+      - src/projeto_agrupamento/preparacao_dados/motor_pandas.py
+      - src/projeto_agrupamento/preparacao_dados/motor_polars.py
+      - src/projeto_agrupamento/preparacao_dados/fabrica_motores.py
+      - src/projeto_agrupamento/preparacao_dados/servico_preparacao.py
+      - tests/test_preparacao_motores.py
+      - tests/test_integracao_silver.py
+  '04':
+    estado: PENDENTE
+    aprovacao: null
+    evidencias: []
+  '05':
+    estado: PENDENTE
+    aprovacao: null
+    evidencias: []
+  '06':
+    estado: PENDENTE
+    aprovacao: null
+    evidencias: []
+  '07':
+    estado: PENDENTE
+    aprovacao: null
+    evidencias: []
+  08:
+    estado: PENDENTE
+    aprovacao: null
+    evidencias: []
+  09:
+    estado: PENDENTE
+    aprovacao: null
+    evidencias: []
+  '10':
+    estado: PENDENTE
+    aprovacao: null
+    evidencias: []

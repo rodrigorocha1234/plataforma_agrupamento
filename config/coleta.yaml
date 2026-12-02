@@ -1,0 +1,36 @@
+# Configuração da Etapa 02 — Coleta e entendimento dos dados (P04 V1.5)
+coleta:
+  origem: synthetic  # synthetic | youtube_api
+  semente: 42
+  nicho: tecnologia_pt_br
+  sintetico:
+    quantidade_canais: 20
+    quantidade_videos: 1000
+    proporcao_lives: 0.03
+    proporcao_shorts_marcados: 0.05
+    proporcao_duplicatas: 0.01
+    proporcao_invalidos: 0.01
+    proporcao_view_zero: 0.01
+  api_real:
+    habilitado: false
+    termos_validados: false
+    permissoes_validadas: false
+    retencao_validada: false
+    usos_derivados_validados: false
+    url_base: https://www.googleapis.com/youtube/v3
+    quota_diaria_maxima: 10000
+    max_resultados_por_pagina: 50
+    max_tentativas: 3
+    backoff_inicial_segundos: 1.0
+    timeout_segundos: 15.0
+    ids_canais: []
+  datalake:
+    buckets:
+      bronze: bronze
+      silver: silver
+      gold: gold
+      mlflow_artifacts: mlflow-artifacts
+      monitoring: monitoring
+      governance: governance
+    prefixo_projeto: youtube
+

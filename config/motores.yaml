@@ -1,0 +1,5 @@
+# Configuração do projeto; não representa parâmetros nativos das bibliotecas.
+processamento:
+  motor: pandas  # pandas | polars
+machine_learning:
+  motor: sklearn  # sklearn | pycaret

@@ -1,0 +1,75 @@
+pandas:
+  # Operações vetorizadas; opções passadas apenas a APIs que as aceitem.
+  parquet:
+    compression: snappy
+polars:
+  lazy: true  # política do projeto, não argumento de DataFrame
+  parquet:
+    compression: snappy
+
+# Chaves de domínio; não repassar diretamente como kwargs.
+pre_processamento:
+  habilitado: true
+  limpeza:
+    duplicidades:
+      habilitado: true
+      chaves: [video_id, collected_at]
+      manter: first
+    conversao_tipos:
+      habilitado: true
+      colunas:
+        view_count: int64
+        like_count: int64
+        comment_count: int64
+    invalidos:
+      habilitado: true
+      acao: rejeitar
+    ausentes:
+      habilitado: false
+      metodo: remover  # remover; imputação aprendida pertence ao pipeline ML
+      colunas: [view_count]
+  atributos:
+    incluir: [log_views, engagement_rate]
+    excluir: [video_id, channel_id, title, collected_at]
+    divisao_por_zero: nulo
+  transformacoes_ml:
+    # Cada transformação aprendida é ajustada somente no conjunto de treino.
+    # PyCaret: usar opções nativas equivalentes, sem pré-processamento duplicado.
+    imputacao:
+      habilitado: true
+      numerica:
+        classe: SimpleImputer
+        parametros: {strategy: median}
+      categorica:
+        habilitado: false
+        classe: SimpleImputer
+        parametros: {strategy: most_frequent}
+    extremos:
+      habilitado: false
+      metodo: quantis  # quantis | iqr | limites_fixos
+      acao: clipping  # não excluir outliers por padrão
+      parametros: {inferior: 0.01, superior: 0.99}
+    distribuicao:
+      habilitado: false
+      classe: PowerTransformer
+      parametros: {method: yeo-johnson, standardize: false}
+      # log1p pode ser aplicado na engenharia de atributos com NumPy/Polars.
+    codificacao:
+      habilitado: false
+      classe: OneHotEncoder
+      parametros: {handle_unknown: ignore, sparse_output: false}
+      colunas: []
+    selecao:
+      habilitado: false
+      classe: VarianceThreshold
+      parametros: {threshold: 0.0}
+    escalonamento:
+      habilitado: true
+      classe: StandardScaler
+      parametros: {}
+      # Alternativas: MinMaxScaler, RobustScaler, MaxAbsScaler, Normalizer
+    ordem: [imputacao, extremos, distribuicao, codificacao, selecao, escalonamento]
+  comparacao:
+    habilitado: true
+    escalonadores: [sem_escalonamento, StandardScaler, MinMaxScaler, RobustScaler]
+    # sem_escalonamento é identificador de domínio, não classe externa.

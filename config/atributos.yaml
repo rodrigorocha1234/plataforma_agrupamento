@@ -1,0 +1,142 @@
+# V1.5 — listas de uma ou mais expressões por motor e por atributo.
+# valor = resultado intermediário da expressão anterior; saída final é persistida.
+# dados e np: Pandas/NumPy; pl: Polars. Apenas APIs públicas autorizadas.
+criacao_atributos:
+  habilitado: true
+  divisao_por_zero: nulo
+  atributos:
+    - nome: video_age_days
+      habilitado: true
+      dependencias:
+        - collected_at
+        - published_at
+      expressoes:
+        pandas:
+          - (dados["collected_at"] - dados["published_at"]).dt.total_seconds().div(86400)
+        polars:
+          - (pl.col("collected_at") - pl.col("published_at")).dt.total_microseconds() / 86400000000
+    - nome: engagement_rate
+      habilitado: true
+      dependencias:
+        - like_count
+        - comment_count
+        - view_count
+      expressoes:
+        pandas:
+          - dados["like_count"] + dados["comment_count"]
+          - valor.div(dados["view_count"].where(dados["view_count"] > 0))
+        polars:
+          - pl.col("like_count") + pl.col("comment_count")
+          - pl.when(pl.col("view_count") > 0).then(valor / pl.col("view_count")).otherwise(None)
+    - nome: like_rate
+      habilitado: false
+      dependencias:
+        - like_count
+        - view_count
+      expressoes:
+        pandas:
+          - dados["like_count"].div(dados["view_count"].where(dados["view_count"] > 0))
+        polars:
+          - pl.when(pl.col("view_count") > 0).then(pl.col("like_count") / pl.col("view_count")).otherwise(None)
+    - nome: comment_rate
+      habilitado: false
+      dependencias:
+        - comment_count
+        - view_count
+      expressoes:
+        pandas:
+          - dados["comment_count"].div(dados["view_count"].where(dados["view_count"] > 0))
+        polars:
+          - pl.when(pl.col("view_count") > 0).then(pl.col("comment_count") / pl.col("view_count")).otherwise(None)
+    - nome: views_per_day
+      habilitado: false
+      dependencias:
+        - view_count
+        - video_age_days
+      expressoes:
+        pandas:
+          - dados["view_count"].div(dados["video_age_days"].clip(lower=1))
+        polars:
+          - pl.col("view_count") / pl.col("video_age_days").clip(lower_bound=1)
+    - nome: views_subscribers_ratio
+      habilitado: false
+      dependencias:
+        - view_count
+        - subscriber_count
+      expressoes:
+        pandas:
+          - dados["view_count"].div(dados["subscriber_count"].where(dados["subscriber_count"] > 0))
+        polars:
+          - pl.when(pl.col("subscriber_count") > 0).then(pl.col("view_count") / pl.col("subscriber_count")).otherwise(None)
+transformacao_atributos:
+  habilitado: true
+  transformacoes:
+    - entrada: view_count
+      saida: log_views
+      habilitado: true
+      dependencias:
+        - view_count
+      expressoes:
+        pandas:
+          - np.log1p(dados["view_count"])
+        polars:
+          - pl.col("view_count").log1p()
+    - entrada: like_count
+      saida: log_likes
+      habilitado: false
+      dependencias:
+        - like_count
+      expressoes:
+        pandas:
+          - np.log1p(dados["like_count"])
+        polars:
+          - pl.col("like_count").log1p()
+    - entrada: comment_count
+      saida: log_comments
+      habilitado: false
+      dependencias:
+        - comment_count
+      expressoes:
+        pandas:
+          - np.log1p(dados["comment_count"])
+        polars:
+          - pl.col("comment_count").log1p()
+    - entrada: duration_seconds
+      saida: duration_minutes
+      habilitado: false
+      dependencias:
+        - duration_seconds
+      expressoes:
+        pandas:
+          - dados["duration_seconds"].div(60)
+        polars:
+          - pl.col("duration_seconds") / 60
+    - entrada: engagement_rate
+      saida: engagement_percent
+      habilitado: false
+      dependencias:
+        - engagement_rate
+      expressoes:
+        pandas:
+          - dados["engagement_rate"] * 100
+        polars:
+          - pl.col("engagement_rate") * 100
+    - entrada: view_count
+      saida: log_views_arredondado
+      habilitado: false
+      dependencias:
+        - view_count
+      expressoes:
+        pandas:
+          - np.log1p(dados["view_count"])
+          - valor.round(3)
+        polars:
+          - pl.col("view_count").log1p()
+          - valor.round(3)
+reducao_dimensional:
+  habilitado: false
+  finalidade: treinamento
+  classe: PCA
+  parametros:
+    n_components: 2
+    random_state: 42

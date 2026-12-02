@@ -29,12 +29,12 @@ coleta:
       - "@FilipeDeschamps"
       - "@CursoemVideo"
       - "@codigofontetv"
-      - "@FabioAkita1990"
+      - "@Akitando"
       - "@rocketseat"
       - "@Alura"
-      - "@ProgramacaoDinamica"
+      - "@pgdinamica"
       - "@Diolinux"
-      - "@lucas_montano"
+      - "@LucasMontano"
       - "@UniversoProgramado"
       - "@Dunossauro"
       - "@DevAprender"
@@ -45,7 +45,7 @@ coleta:
       - "@Adrenaline"
       - "@PeperaioHardware"
       - "@manualdomundo"
-      - "@attekita"
+      - "@AttekitaDev"
   datalake:
     buckets:
       bronze: bronze

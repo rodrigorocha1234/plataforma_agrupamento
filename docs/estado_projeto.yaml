@@ -1,6 +1,6 @@
 projeto: P04
 ciclo: 2
-etapa_atual: 1
+etapa_atual: 2
 historico_ciclos:
   ciclo_1:
     estado: CONCLUIDO_APROVADO
@@ -9,13 +9,19 @@ historico_ciclos:
     relatorio_final: docs/RELATORIO_FINAL_CICLO_01.md
 etapas:
   '01':
-    estado: EM_EXECUCAO
-    aprovacao: null
-    evidencias: []
+    estado: APROVADA
+    aprovacao: aprovada pelo usuario em 2026-12-01
+    evidencias:
+      - docs/DEFINICAO_PROBLEMA_CICLO_02.md
+      - docs/ADR_003_ESCOPO_CICLO_02.md
   '02':
-    estado: PENDENTE
+    estado: AGUARDANDO_APROVACAO
     aprovacao: null
-    evidencias: []
+    evidencias:
+      - config/coleta.yaml
+      - bronze/youtube/videos/source=youtube_api/year=2026/month=12/day=01/run_id=youtube_api_c2_v1/part-00001.json
+      - governance/youtube/manifests/source=youtube_api/run_id=youtube_api_c2_v1/manifest_coleta_bronze.json
+      - governance/youtube/quality_reports/source=youtube_api/run_id=youtube_api_c2_v1/qualidade_inicial_bronze.json
   '03':
     estado: PENDENTE
     aprovacao: null

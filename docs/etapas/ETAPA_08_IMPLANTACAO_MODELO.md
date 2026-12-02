@@ -10,17 +10,32 @@ Aplicação em Compose, smoke test, guia de uso, execução fim a fim autorizada
 Leitura Gold, conexão MLflow, healthcheck e testes de integração comprovados.
 
 ## Checklist obrigatório
-- [ ] Ler regras Python e estado do projeto.
-- [ ] Gate Compose inicial e dependências necessárias.
-- [ ] Explicar conceitos e decisões antes de implementar.
-- [ ] Implementar somente escopo da etapa.
-- [ ] Executar testes e type checking aplicáveis; registrar comandos e resultados.
-- [ ] Gate Compose final, evidências sanitizadas e diff.
-- [ ] Registrar riscos, pendências e entregáveis reais.
-- [ ] Solicitar aprovação explícita.
+- [x] Ler regras Python e estado do projeto.
+- [x] Gate Compose inicial e dependências necessárias.
+- [x] Explicar conceitos e decisões antes de implementar.
+- [x] Implementar somente escopo da etapa.
+- [x] Executar testes e type checking aplicáveis; registrar comandos e resultados.
+- [x] Gate Compose final, evidências sanitizadas e diff.
+- [x] Registrar riscos, pendências e entregáveis reais.
+- [x] Solicitar aprovação explícita.
 
 ## Evidências de execução (preencher)
-Não executada.
+
+- **Data/hora (local):** 2026-12-01 21:55–22:05 (-03:00)
+- **Estado ao término:** `AGUARDANDO_APROVACAO`
+- **Aplicação em Compose:** container `p04-app-streamlit` (`Dockerfile` Python `3.12-slim` + Streamlit + Plotly), porta `8501:8501`, **`Up (healthy)`**, `curl -fsS http://localhost:8501/_stcore/health` → `ok`.
+- **Execução fim a fim autorizada:** `Main().executar(run_id="youtube_api_v1", coletar_novos_dados=False, registrar_mlflow=True)` compondo `FachadaPipeline`, gravando `gold/youtube/engagement/predictions/source=youtube_api/run_id=youtube_api_v1/part-00001.parquet` (130 previsões de validação) e validando inferência individual sobre `@champion`.
+- **Guia de uso:** `docs/GUIA_USO.md`.
+
+### Testes, Type Checking e Gate Compose Final
+- `.venv/bin/python -m pip check`: `No broken requirements found.` (exit 0 — **PASS**)
+- `.venv/bin/mypy src tests`: `Success: no issues found in 65 source files` (exit 0 — **PASS**, modo `strict`, zero `Any`).
+- `.venv/bin/pytest -k "not integracao"`: `52 passed` (exit 0 — **PASS** — inclui inferência K-Means, bloqueio de predict para DBSCAN/transdutivo e composição `Main` → `FachadaPipeline` sem efeitos em import).
+- `.venv/bin/pytest tests/test_integracao_implantacao.py`: `1 passed` (exit 0 — **PASS** — pipeline completo fim a fim + Gold `predictions` + healthcheck `http://localhost:8501/_stcore/health`).
+- Gate Compose final: **`postgres`**, **`storage`**, **`mlflow-server`**, **`p04-app-streamlit`**, **`grafana`**, **`prometheus`** em **`Up (healthy)`**; `loki`, `alloy` em `Up`; `create-bucket` em `Exited (0)`.
+
+### Pendências e Limitações
+1. Monitoramento de qualidade, drift de features/clusters, estabilidade temporal e alertas no bucket `monitoring` serão implementados na Etapa 09.
 
 ## Complemento V1.1 — motores
 Ler e validar YAML de motores e regra motores-processamento. Aplicar testes nativos pertinentes à etapa, registrar versões, compatibilidade e conversões; manter gate Compose e aprovação. Etapas documentais não exigem instalação prematura.

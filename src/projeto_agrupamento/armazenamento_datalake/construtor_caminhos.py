@@ -25,6 +25,15 @@ CategoriaGold = Literal[
     "model_selection",
     "predictions",
 ]
+CategoriaMonitoramento = Literal[
+    "data_quality",
+    "data_drift",
+    "feature_drift",
+    "cluster_drift",
+    "model_stability",
+    "pipeline_metrics",
+    "alerts",
+]
 CategoriaGovernanca = Literal[
     "schemas",
     "data_contracts",
@@ -147,6 +156,17 @@ class ConstrutorCaminhos:
             f"{self._prefixo_projeto}/engagement/{categoria}/"
             f"source={origem}/run_id={run_id}/part-{parte:05d}.parquet"
         )
+
+    def chave_monitoramento_json(
+        self,
+        categoria: CategoriaMonitoramento,
+        origem: OrigemDados,
+        run_id: str,
+        nome_arquivo: str,
+    ) -> str:
+        """Gera caminho monitoring/youtube/<categoria>/source=<origem>/run_id=ID/<arquivo>."""
+        nome_limpo = nome_arquivo.lstrip("/")
+        return f"{self._prefixo_projeto}/{categoria}/source={origem}/run_id={run_id}/{nome_limpo}"
 
     def chave_governanca_json(
         self,

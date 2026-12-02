@@ -58,6 +58,8 @@ module = [
     "pandas.*",
     "plotly",
     "plotly.*",
+    "scipy",
+    "scipy.*",
     "sklearn",
     "sklearn.*",
     "streamlit",

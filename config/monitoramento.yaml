@@ -1,0 +1,13 @@
+# Thresholds configuráveis da Etapa 09 — Monitoramento (P04 V1.5)
+monitoramento:
+  thresholds:
+    psi_atencao: 0.10
+    psi_critico: 0.25
+    ks_pvalor_minimo: 0.05
+    max_proporcao_nulos: 0.05
+    max_proporcao_ruido: 0.15
+    min_ari_estabilidade: 0.70
+    latencia_maxima_ms: 500.0
+    min_registros_lote: 10
+  bins_psi: 10
+

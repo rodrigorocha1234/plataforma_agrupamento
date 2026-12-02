@@ -1,94 +1,43 @@
 projeto: P04
-ciclo: 1
-etapa_atual: 8
+ciclo: 2
+etapa_atual: 1
+historico_ciclos:
+  ciclo_1:
+    estado: CONCLUIDO_APROVADO
+    aprovacao: aprovada pelo usuario em 2026-12-01
+    modelo_campeao: p04_youtube_engagement_clustering@champion (v2, kmeans_padrao, score=0.8658)
+    relatorio_final: docs/RELATORIO_FINAL_CICLO_01.md
 etapas:
   '01':
-    estado: APROVADA
-    aprovacao: aprovada pelo usuario em 2026-12-01
-    evidencias:
-      - docs/DEFINICAO_PROBLEMA.md
-      - docs/ADR_001_ESCOPO_E_ESTRATEGIA_DADOS.md
-      - docs/etapas/ETAPA_01_DEFINICAO_PROBLEMA.md
-  '02':
-    estado: APROVADA
-    aprovacao: aprovada pelo usuario em 2026-12-01
-    evidencias:
-      - docs/DICIONARIO_DADOS.md
-      - docs/etapas/ETAPA_02_COLETA_DADOS.md
-      - config/coleta.yaml
-      - pyproject.toml
-      - .env.example
-      - src/projeto_agrupamento/gestao_configuracao/leitor_configuracao.py
-      - src/projeto_agrupamento/armazenamento_datalake/cliente_rustfs.py
-      - src/projeto_agrupamento/coleta_dados/servico_coleta.py
-      - tests/test_integracao_rustfs.py
-  '03':
-    estado: APROVADA
-    aprovacao: aprovada pelo usuario em 2026-12-01
-    evidencias:
-      - docs/etapas/ETAPA_03_PREPARACAO_DADOS.md
-      - src/projeto_agrupamento/preparacao_dados/contratos_silver.py
-      - src/projeto_agrupamento/preparacao_dados/motor_pandas.py
-      - src/projeto_agrupamento/preparacao_dados/motor_polars.py
-      - src/projeto_agrupamento/preparacao_dados/fabrica_motores.py
-      - src/projeto_agrupamento/preparacao_dados/servico_preparacao.py
-      - tests/test_preparacao_motores.py
-      - tests/test_integracao_silver.py
-  '04':
-    estado: APROVADA
-    aprovacao: aprovada pelo usuario em 2026-12-01
-    evidencias:
-      - docs/RELATORIO_EDA_ATRIBUTOS.md
-      - docs/etapas/ETAPA_04_EDA_ATRIBUTOS.md
-      - notebooks/eda_atributos.ipynb
-      - src/projeto_agrupamento/engenharia_atributos/validador_ast.py
-      - src/projeto_agrupamento/engenharia_atributos/interpretador_pandas.py
-      - src/projeto_agrupamento/engenharia_atributos/interpretador_polars.py
-      - src/projeto_agrupamento/engenharia_atributos/motor_atributos.py
-      - src/projeto_agrupamento/engenharia_atributos/servico_atributos.py
-      - tests/test_atributos_v15.py
-      - tests/test_integracao_atributos.py
-  '05':
-    estado: APROVADA
-    aprovacao: aprovada pelo usuario em 2026-12-01 (revalidada com YouTube Data API v3)
-    evidencias:
-      - docs/etapas/ETAPA_05_MODELAGEM_ALGORITMOS.md
-      - docker-compose.yaml
-      - pyproject.toml
-      - src/projeto_agrupamento/gestao_configuracao/leitor_ambiente.py
-      - src/projeto_agrupamento/laboratorio_didatico/kmeans_numpy.py
-      - src/projeto_agrupamento/modelagem_agrupamento/preprocessador_ml.py
-      - src/projeto_agrupamento/modelagem_agrupamento/motor_sklearn.py
-      - src/projeto_agrupamento/modelagem_agrupamento/motor_pycaret.py
-      - src/projeto_agrupamento/modelagem_agrupamento/rastreador_mlflow.py
-      - src/projeto_agrupamento/modelagem_agrupamento/servico_modelagem.py
-      - tests/test_modelagem_algoritmos.py
-      - tests/test_integracao_modelagem.py
-  '06':
-    estado: APROVADA
-    aprovacao: aprovada pelo usuario em 2026-12-01
-    evidencias:
-      - docs/RELATORIO_AVALIACAO_MODELOS.md
-      - docs/etapas/ETAPA_06_AVALIACAO_MODELOS.md
-      - src/projeto_agrupamento/avaliacao_modelos/metricas_agrupamento.py
-      - src/projeto_agrupamento/avaliacao_modelos/analisador_perfis.py
-      - src/projeto_agrupamento/avaliacao_modelos/servico_avaliacao.py
-      - tests/test_avaliacao_metricas.py
-      - tests/test_integracao_avaliacao.py
-  '07':
-    estado: APROVADA
-    aprovacao: aprovada pelo usuario em 2026-12-01
-    evidencias:
-      - docs/MODEL_CARD.md
-      - docs/ADR_002_SELECAO_MODELO.md
-      - docs/etapas/ETAPA_07_SELECAO_MODELO.md
-      - config/selecao.yaml
-      - src/projeto_agrupamento/selecao_modelo/criterios_selecao.py
-      - src/projeto_agrupamento/selecao_modelo/servico_selecao.py
-      - tests/test_selecao_modelo.py
-      - tests/test_integracao_selecao.py
-  08:
     estado: EM_EXECUCAO
+    aprovacao: null
+    evidencias: []
+  '02':
+    estado: PENDENTE
+    aprovacao: null
+    evidencias: []
+  '03':
+    estado: PENDENTE
+    aprovacao: null
+    evidencias: []
+  '04':
+    estado: PENDENTE
+    aprovacao: null
+    evidencias: []
+  '05':
+    estado: PENDENTE
+    aprovacao: null
+    evidencias: []
+  '06':
+    estado: PENDENTE
+    aprovacao: null
+    evidencias: []
+  '07':
+    estado: PENDENTE
+    aprovacao: null
+    evidencias: []
+  08:
+    estado: PENDENTE
     aprovacao: null
     evidencias: []
   09:

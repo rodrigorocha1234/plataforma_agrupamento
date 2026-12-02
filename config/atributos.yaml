@@ -29,7 +29,7 @@ criacao_atributos:
           - pl.col("like_count") + pl.col("comment_count")
           - pl.when(pl.col("view_count") > 0).then(valor / pl.col("view_count")).otherwise(None)
     - nome: like_rate
-      habilitado: false
+      habilitado: true
       dependencias:
         - like_count
         - view_count
@@ -39,7 +39,7 @@ criacao_atributos:
         polars:
           - pl.when(pl.col("view_count") > 0).then(pl.col("like_count") / pl.col("view_count")).otherwise(None)
     - nome: comment_rate
-      habilitado: false
+      habilitado: true
       dependencias:
         - comment_count
         - view_count
@@ -49,7 +49,7 @@ criacao_atributos:
         polars:
           - pl.when(pl.col("view_count") > 0).then(pl.col("comment_count") / pl.col("view_count")).otherwise(None)
     - nome: views_per_day
-      habilitado: false
+      habilitado: true
       dependencias:
         - view_count
         - video_age_days
@@ -59,7 +59,7 @@ criacao_atributos:
         polars:
           - pl.col("view_count") / pl.col("video_age_days").clip(lower_bound=1)
     - nome: views_subscribers_ratio
-      habilitado: false
+      habilitado: true
       dependencias:
         - view_count
         - subscriber_count

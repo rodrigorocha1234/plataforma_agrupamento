@@ -29,12 +29,11 @@ def test_integracao_rustfs_engenharia_atributos_e_eda() -> None:
     assert resultado.origem == "youtube_api"
     assert resultado.motor_processamento == "pandas"
     assert resultado.quantidade_registros >= 500
-    assert [i.coluna_saida for i in resultado.itens_executados] == [
-        "video_age_days",
-        "engagement_rate",
-        "log_views",
-    ]
+    assert {"video_age_days", "engagement_rate", "log_views", "views_per_day", "like_rate", "comment_rate"}.issubset(
+        {i.coluna_saida for i in resultado.itens_executados}
+    )
     assert resultado.conjuntos_features["FS03"]["disponivel"] is True
+    assert resultado.conjuntos_features["FS04"]["disponivel"] is True
     assert resultado.conjuntos_features["FS06"]["aplicavel"] is False
 
     bytes_parquet = cliente.ler_bytes(

@@ -1,6 +1,6 @@
 projeto: P04
 ciclo: 2
-etapa_atual: 2
+etapa_atual: 4
 historico_ciclos:
   ciclo_1:
     estado: CONCLUIDO_APROVADO
@@ -15,21 +15,28 @@ etapas:
       - docs/DEFINICAO_PROBLEMA_CICLO_02.md
       - docs/ADR_003_ESCOPO_CICLO_02.md
   '02':
-    estado: AGUARDANDO_APROVACAO
-    aprovacao: null
+    estado: APROVADA
+    aprovacao: aprovada pelo usuario em 2026-12-01
     evidencias:
       - config/coleta.yaml
       - bronze/youtube/videos/source=youtube_api/year=2026/month=12/day=01/run_id=youtube_api_c2_v1/part-00001.json
       - governance/youtube/manifests/source=youtube_api/run_id=youtube_api_c2_v1/manifest_coleta_bronze.json
       - governance/youtube/quality_reports/source=youtube_api/run_id=youtube_api_c2_v1/qualidade_inicial_bronze.json
   '03':
-    estado: PENDENTE
-    aprovacao: null
-    evidencias: []
+    estado: APROVADA
+    aprovacao: aprovada pelo usuario em 2026-12-01
+    evidencias:
+      - silver/youtube/integrated/video_channel/source=youtube_api/run_id=youtube_api_c2_v1/part-00001.parquet
+      - silver/youtube/rejected/source=youtube_api/run_id=youtube_api_c2_v1/part-00001.parquet
+      - governance/youtube/quality_reports/source=youtube_api/run_id=youtube_api_c2_v1/qualidade_preparacao_silver.json
   '04':
-    estado: PENDENTE
+    estado: AGUARDANDO_APROVACAO
     aprovacao: null
-    evidencias: []
+    evidencias:
+      - config/atributos.yaml
+      - silver/youtube/features/engagement/source=youtube_api/run_id=youtube_api_c2_v1/part-00001.parquet
+      - governance/youtube/manifests/source=youtube_api/run_id=youtube_api_c2_v1/manifest_atributos_silver.json
+      - governance/youtube/quality_reports/source=youtube_api/run_id=youtube_api_c2_v1/relatorio_eda_atributos.json
   '05':
     estado: PENDENTE
     aprovacao: null

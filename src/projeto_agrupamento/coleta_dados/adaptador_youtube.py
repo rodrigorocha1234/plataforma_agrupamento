@@ -27,6 +27,7 @@ from projeto_agrupamento.coleta_dados.excecoes_coleta import (
 from projeto_agrupamento.gestao_configuracao.contratos_configuracao import (
     ConfiguracaoApiReal,
 )
+from projeto_agrupamento.gestao_configuracao.leitor_ambiente import carregar_arquivo_env
 
 _PADRAO_DURACAO_ISO = re.compile(r"^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$")
 
@@ -76,7 +77,11 @@ class AdaptadorYoutube:
         aguardar_funcao: Callable[[float], None] | None = None,
     ) -> None:
         self._configuracao = configuracao
-        self._chave_api = chave_api if chave_api is not None else os.environ.get("YOUTUBE_API_KEY", "")
+        if chave_api is None:
+            carregar_arquivo_env()
+            self._chave_api = os.environ.get("YOUTUBE_API_KEY", "")
+        else:
+            self._chave_api = chave_api
         self._transporte: TransporteHttpProtocolo = (
             transporte if transporte is not None else TransporteUrllib()
         )
@@ -123,7 +128,11 @@ class AdaptadorYoutube:
         )
         coletado_iso = agora_utc.strftime("%Y-%m-%dT%H:%M:%S.%fZ")
 
-        canais, playlists = self._buscar_canais(self._configuracao.ids_canais, coletado_iso)
+        canais, playlists = self._buscar_canais(
+            self._configuracao.ids_canais,
+            self._configuracao.handles_canais,
+            coletado_iso,
+        )
         itens_playlist: list[ItemPlaylist] = []
         for playlist in playlists:
             itens_playlist.extend(self._buscar_itens_playlist(playlist, coletado_iso))
@@ -186,31 +195,24 @@ class AdaptadorYoutube:
     def _buscar_canais(
         self,
         ids_canais: tuple[str, ...],
+        handles_canais: tuple[str, ...],
         coletado_iso: str,
     ) -> tuple[list[CanalYoutube], list[PlaylistYoutube]]:
-        if not ids_canais:
-            return [], []
         canais: list[CanalYoutube] = []
         playlists: list[PlaylistYoutube] = []
+        canais_vistos: set[str] = set()
         tamanho_lote = self._configuracao.max_resultados_por_pagina
 
-        for inicio in range(0, len(ids_canais), tamanho_lote):
-            lote_ids = ids_canais[inicio : inicio + tamanho_lote]
-            resposta = self._requisitar_com_retry(
-                "channels",
-                {
-                    "part": "snippet,contentDetails,statistics",
-                    "id": ",".join(lote_ids),
-                    "maxResults": str(tamanho_lote),
-                },
-            )
-            itens = resposta.get("items")
-            if not isinstance(itens, list):
-                continue
-            for item in itens:
+        def _processar_itens(itens_brutos: object) -> None:
+            if not isinstance(itens_brutos, list):
+                return
+            for item in itens_brutos:
                 if not isinstance(item, dict):
                     continue
                 channel_id = str(item.get("id", ""))
+                if not channel_id or channel_id in canais_vistos:
+                    continue
+                canais_vistos.add(channel_id)
                 snippet = _submapa(item.get("snippet"))
                 detalhes = _submapa(item.get("contentDetails"))
                 relacionadas = _submapa(detalhes.get("relatedPlaylists"))
@@ -243,6 +245,30 @@ class AdaptadorYoutube:
                             collected_at=coletado_iso,
                         )
                     )
+
+        for inicio in range(0, len(ids_canais), tamanho_lote):
+            lote_ids = ids_canais[inicio : inicio + tamanho_lote]
+            resposta = self._requisitar_com_retry(
+                "channels",
+                {
+                    "part": "snippet,contentDetails,statistics",
+                    "id": ",".join(lote_ids),
+                    "maxResults": str(tamanho_lote),
+                },
+            )
+            _processar_itens(resposta.get("items"))
+
+        for handle in handles_canais:
+            handle_limpo = handle if handle.startswith("@") else f"@{handle}"
+            resposta = self._requisitar_com_retry(
+                "channels",
+                {
+                    "part": "snippet,contentDetails,statistics",
+                    "forHandle": handle_limpo,
+                },
+            )
+            _processar_itens(resposta.get("items"))
+
         return canais, playlists
 
     def _buscar_itens_playlist(
@@ -252,11 +278,14 @@ class AdaptadorYoutube:
     ) -> list[ItemPlaylist]:
         itens_coletados: list[ItemPlaylist] = []
         token_pagina: str | None = None
-        while True:
+        limite_canal = self._configuracao.max_videos_por_canal
+        while len(itens_coletados) < limite_canal:
+            restante = limite_canal - len(itens_coletados)
+            tamanho_pagina = min(self._configuracao.max_resultados_por_pagina, restante)
             params: dict[str, str] = {
                 "part": "snippet,contentDetails",
                 "playlistId": playlist.playlist_id,
-                "maxResults": str(self._configuracao.max_resultados_por_pagina),
+                "maxResults": str(tamanho_pagina),
             }
             if token_pagina is not None:
                 params["pageToken"] = token_pagina

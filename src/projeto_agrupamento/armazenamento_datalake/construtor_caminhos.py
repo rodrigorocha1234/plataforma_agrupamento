@@ -13,6 +13,18 @@ RecursoBronze = Literal[
     "video_categories",
 ]
 RecursoSilverNormalizado = Literal["videos", "channels", "playlists"]
+ParticaoDatasetSilver = Literal["training", "validation", "reference"]
+AlgoritmoGold = Literal["kmeans", "dbscan", "hierarchical"]
+CategoriaGold = Literal[
+    "cluster_profiles",
+    "cluster_centroids",
+    "cluster_noise",
+    "dimensionality_reduction",
+    "model_evaluation",
+    "model_comparison",
+    "model_selection",
+    "predictions",
+]
 CategoriaGovernanca = Literal[
     "schemas",
     "data_contracts",
@@ -82,6 +94,58 @@ class ConstrutorCaminhos:
         return (
             f"{self._prefixo_projeto}/rejected/source={origem}/"
             f"run_id={run_id}/part-{parte:05d}.parquet"
+        )
+
+    def chave_silver_features_parquet(
+        self,
+        origem: OrigemDados,
+        run_id: str,
+        parte: int = 1,
+    ) -> str:
+        """Gera caminho silver/youtube/features/engagement/source=<origem>/run_id=ID/part-00001.parquet."""
+        return (
+            f"{self._prefixo_projeto}/features/engagement/source={origem}/"
+            f"run_id={run_id}/part-{parte:05d}.parquet"
+        )
+
+    def chave_silver_dataset_parquet(
+        self,
+        particao: ParticaoDatasetSilver,
+        origem: OrigemDados,
+        run_id: str,
+        parte: int = 1,
+    ) -> str:
+        """Gera caminho silver/youtube/datasets/<particao>/source=<origem>/run_id=ID/part-00001.parquet."""
+        return (
+            f"{self._prefixo_projeto}/datasets/{particao}/source={origem}/"
+            f"run_id={run_id}/part-{parte:05d}.parquet"
+        )
+
+    def chave_gold_clustering_parquet(
+        self,
+        algoritmo: AlgoritmoGold,
+        origem: OrigemDados,
+        run_id: str,
+        identificador_experimento: str = "padrao",
+        parte: int = 1,
+    ) -> str:
+        """Gera caminho gold/youtube/engagement/clustering/<algoritmo>/..."""
+        return (
+            f"{self._prefixo_projeto}/engagement/clustering/{algoritmo}/"
+            f"source={origem}/run_id={run_id}/exp={identificador_experimento}/part-{parte:05d}.parquet"
+        )
+
+    def chave_gold_artefato_parquet(
+        self,
+        categoria: CategoriaGold,
+        origem: OrigemDados,
+        run_id: str,
+        parte: int = 1,
+    ) -> str:
+        """Gera caminho gold/youtube/engagement/<categoria>/source=<origem>/run_id=ID/part-00001.parquet."""
+        return (
+            f"{self._prefixo_projeto}/engagement/{categoria}/"
+            f"source={origem}/run_id={run_id}/part-{parte:05d}.parquet"
         )
 
     def chave_governanca_json(

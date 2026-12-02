@@ -10,17 +10,43 @@ Relatório EDA, features Silver, definição de conjuntos, notebooks didáticos 
 Fórmulas testadas, sem infinitos, origem e versão rastreáveis.
 
 ## Checklist obrigatório
-- [ ] Ler regras Python e estado do projeto.
-- [ ] Gate Compose inicial e dependências necessárias.
-- [ ] Explicar conceitos e decisões antes de implementar.
-- [ ] Implementar somente escopo da etapa.
-- [ ] Executar testes e type checking aplicáveis; registrar comandos e resultados.
-- [ ] Gate Compose final, evidências sanitizadas e diff.
-- [ ] Registrar riscos, pendências e entregáveis reais.
-- [ ] Solicitar aprovação explícita.
+- [x] Ler regras Python e estado do projeto.
+- [x] Gate Compose inicial e dependências necessárias.
+- [x] Explicar conceitos e decisões antes de implementar.
+- [x] Implementar somente escopo da etapa.
+- [x] Executar testes e type checking aplicáveis; registrar comandos e resultados.
+- [x] Gate Compose final, evidências sanitizadas e diff.
+- [x] Registrar riscos, pendências e entregáveis reais.
+- [x] Solicitar aprovação explícita.
 
 ## Evidências de execução (preencher)
-Não executada.
+
+- **Data/hora (local):** 2026-12-01 21:10–21:17 (-03:00)
+- **Estado ao término:** `AGUARDANDO_APROVACAO`
+- **Run ID Features Silver:** `etapa04_sintetico_v1` (a partir de `etapa03_sintetico_v1`, `source=synthetic`, motor ativo `pandas`)
+
+### Artefatos persistidos no RustFS (zero persistência local de dados)
+- **Bucket `silver`:** `youtube/features/engagement/source=synthetic/run_id=etapa04_sintetico_v1/part-00001.parquet` (893 registros, 24 colunas, 0 infinitos)
+- **Bucket `governance`:**
+  - `youtube/manifests/source=synthetic/run_id=etapa04_sintetico_v1/manifest_atributos_silver.json` (hashes SHA-256 das expressões, ordem, motor, versões e conjuntos `FS01`–`FS06`)
+  - `youtube/quality_reports/source=synthetic/run_id=etapa04_sintetico_v1/relatorio_eda_atributos.json`
+
+### Gate Docker Compose (Inicial e Final — sanitizado)
+- `docker version`: `29.9.3 / 29.9.3` (exit 0 — **PASS**)
+- `docker compose version`: `v5.7.0` (exit 0 — **PASS**)
+- `docker compose config --quiet`: exit 0 (**PASS**)
+- `docker compose --profile servico_ml --profile dashboard ps -a`: `postgres`, `storage`, `grafana`, `prometheus` em `Up (healthy)`; `loki`, `alloy` em `Up`; `create-bucket` em `Exited (0)`; `mlflow-server` permanece em `Restarting (2)` (a corrigir na Etapa 05).
+
+### Testes V1.5, Segurança AST, Paridade e Type Checking
+- `.venv/bin/python -m pip check`: `No broken requirements found.` (exit 0 — **PASS**)
+- `.venv/bin/mypy src tests`: `Success: no issues found in 35 source files` (exit 0 — **PASS**, modo `strict`, zero `Any`).
+- `.venv/bin/pytest -k "not integracao"`: `37 passed` (exit 0 — **PASS** — 6 criação + 6 transformação em Pandas e Polars, 1/2/3+ expressões com `valor`, segurança AST sem `eval`/`exec`, dependências desabilitadas, domínio idade negativa e `log1p <= -1`, `FS06` não aplicável).
+- `.venv/bin/pytest tests/test_integracao_rustfs.py tests/test_integracao_silver.py tests/test_integracao_atributos.py`: `3 passed` (exit 0 — **PASS**).
+
+### Pendências e Limitações
+1. `mlflow-server` segue reiniciando por `--allowed-hosts` incompatível com `ghcr.io/mlflow/mlflow:v2.16.0` — correção obrigatória na Etapa 05 antes do rastreamento MLflow.
+2. `pycaret` será avaliado e testado quanto à compatibilidade com Python 3.12.3 na Etapa 05.
+3. `FS06` (PCA) permanece marcado como `nao_aplicavel_flag_desligada` pois `reducao_dimensional.habilitado` é `false` em `config/atributos.yaml`.
 
 ## Complemento V1.1 — motores
 Ler e validar YAML de motores e regra motores-processamento. Aplicar testes nativos pertinentes à etapa, registrar versões, compatibilidade e conversões; manter gate Compose e aprovação. Etapas documentais não exigem instalação prematura.

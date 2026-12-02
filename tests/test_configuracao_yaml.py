@@ -28,8 +28,8 @@ def test_carregar_configuracao_completa_valida() -> None:
     )
     assert cfg.atributos.reducao_dimensional.habilitado is False
     assert cfg.modelos.algoritmos_ativos == ("kmeans", "dbscan", "hierarchical")
-    assert cfg.coleta.origem == "synthetic"
-    assert cfg.coleta.api_real.habilitado is False
+    assert cfg.coleta.origem in {"synthetic", "youtube_api"}
+    assert len(cfg.coleta.api_real.handles_canais) >= 1
 
 
 @pytest.mark.parametrize(

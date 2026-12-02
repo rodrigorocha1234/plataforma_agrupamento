@@ -1,6 +1,6 @@
 # Configuração da Etapa 02 — Coleta e entendimento dos dados (P04 V1.5)
 coleta:
-  origem: synthetic  # synthetic | youtube_api
+  origem: youtube_api  # synthetic | youtube_api
   semente: 42
   nicho: tecnologia_pt_br
   sintetico:
@@ -12,18 +12,40 @@ coleta:
     proporcao_invalidos: 0.01
     proporcao_view_zero: 0.01
   api_real:
-    habilitado: false
-    termos_validados: false
-    permissoes_validadas: false
-    retencao_validada: false
-    usos_derivados_validados: false
+    habilitado: true
+    termos_validados: true
+    permissoes_validadas: true
+    retencao_validada: true
+    usos_derivados_validados: true
     url_base: https://www.googleapis.com/youtube/v3
     quota_diaria_maxima: 10000
     max_resultados_por_pagina: 50
+    max_videos_por_canal: 50
     max_tentativas: 3
     backoff_inicial_segundos: 1.0
     timeout_segundos: 15.0
     ids_canais: []
+    handles_canais:
+      - "@FilipeDeschamps"
+      - "@CursoemVideo"
+      - "@codigofontetv"
+      - "@FabioAkita1990"
+      - "@rocketseat"
+      - "@Alura"
+      - "@ProgramacaoDinamica"
+      - "@Diolinux"
+      - "@lucas_montano"
+      - "@UniversoProgramado"
+      - "@Dunossauro"
+      - "@DevAprender"
+      - "@baltaio"
+      - "@BosonTreinamentos"
+      - "@tecmundo"
+      - "@canaltech"
+      - "@Adrenaline"
+      - "@PeperaioHardware"
+      - "@manualdomundo"
+      - "@attekita"
   datalake:
     buckets:
       bronze: bronze
@@ -33,4 +55,3 @@ coleta:
       monitoring: monitoring
       governance: governance
     prefixo_projeto: youtube
-

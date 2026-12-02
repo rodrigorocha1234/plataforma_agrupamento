@@ -1,6 +1,6 @@
 projeto: P04
 ciclo: 1
-etapa_atual: 3
+etapa_atual: 6
 etapas:
   '01':
     estado: APROVADA
@@ -23,8 +23,8 @@ etapas:
       - src/projeto_agrupamento/coleta_dados/servico_coleta.py
       - tests/test_integracao_rustfs.py
   '03':
-    estado: AGUARDANDO_APROVACAO
-    aprovacao: null
+    estado: APROVADA
+    aprovacao: aprovada pelo usuario em 2026-12-01
     evidencias:
       - docs/etapas/ETAPA_03_PREPARACAO_DADOS.md
       - src/projeto_agrupamento/preparacao_dados/contratos_silver.py
@@ -35,15 +35,37 @@ etapas:
       - tests/test_preparacao_motores.py
       - tests/test_integracao_silver.py
   '04':
-    estado: PENDENTE
-    aprovacao: null
-    evidencias: []
+    estado: APROVADA
+    aprovacao: aprovada pelo usuario em 2026-12-01
+    evidencias:
+      - docs/RELATORIO_EDA_ATRIBUTOS.md
+      - docs/etapas/ETAPA_04_EDA_ATRIBUTOS.md
+      - notebooks/eda_atributos.ipynb
+      - src/projeto_agrupamento/engenharia_atributos/validador_ast.py
+      - src/projeto_agrupamento/engenharia_atributos/interpretador_pandas.py
+      - src/projeto_agrupamento/engenharia_atributos/interpretador_polars.py
+      - src/projeto_agrupamento/engenharia_atributos/motor_atributos.py
+      - src/projeto_agrupamento/engenharia_atributos/servico_atributos.py
+      - tests/test_atributos_v15.py
+      - tests/test_integracao_atributos.py
   '05':
-    estado: PENDENTE
-    aprovacao: null
-    evidencias: []
+    estado: APROVADA
+    aprovacao: aprovada pelo usuario em 2026-12-01 (revalidada com YouTube Data API v3)
+    evidencias:
+      - docs/etapas/ETAPA_05_MODELAGEM_ALGORITMOS.md
+      - docker-compose.yaml
+      - pyproject.toml
+      - src/projeto_agrupamento/gestao_configuracao/leitor_ambiente.py
+      - src/projeto_agrupamento/laboratorio_didatico/kmeans_numpy.py
+      - src/projeto_agrupamento/modelagem_agrupamento/preprocessador_ml.py
+      - src/projeto_agrupamento/modelagem_agrupamento/motor_sklearn.py
+      - src/projeto_agrupamento/modelagem_agrupamento/motor_pycaret.py
+      - src/projeto_agrupamento/modelagem_agrupamento/rastreador_mlflow.py
+      - src/projeto_agrupamento/modelagem_agrupamento/servico_modelagem.py
+      - tests/test_modelagem_algoritmos.py
+      - tests/test_integracao_modelagem.py
   '06':
-    estado: PENDENTE
+    estado: EM_EXECUCAO
     aprovacao: null
     evidencias: []
   '07':

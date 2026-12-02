@@ -530,7 +530,7 @@ class LeitorConfiguracao:
                     "ids_canais",
                 }
             ),
-            frozenset(),
+            frozenset({"handles_canais", "max_videos_por_canal"}),
             "coleta.yaml.coleta.api_real",
         )
 
@@ -614,6 +614,20 @@ class LeitorConfiguracao:
                     api["ids_canais"],
                     "api_real.ids_canais",
                     permitir_vazia=True,
+                ),
+                handles_canais=(
+                    _exigir_lista_textos(
+                        api["handles_canais"],
+                        "api_real.handles_canais",
+                        permitir_vazia=True,
+                    )
+                    if "handles_canais" in api
+                    else ()
+                ),
+                max_videos_por_canal=(
+                    _exigir_inteiro(api["max_videos_por_canal"], "api_real.max_videos_por_canal")
+                    if "max_videos_por_canal" in api
+                    else 50
                 ),
             ),
             datalake=ConfiguracaoDatalake(

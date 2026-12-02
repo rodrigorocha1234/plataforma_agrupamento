@@ -274,6 +274,8 @@ class ConfiguracaoApiReal:
     backoff_inicial_segundos: float
     timeout_segundos: float
     ids_canais: tuple[str, ...]
+    handles_canais: tuple[str, ...] = ()
+    max_videos_por_canal: int = 50
 
 
 @final
